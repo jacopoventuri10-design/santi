@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="it" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marco Santi — Candidatura CNAM · XVII Collegio · Conservatori di Musica</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Newsreader (Editorial Serif), Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Newsreader"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        paper: '#FAF9F6',
+                        surface: '#F4F1EA',
+                        ink: '#1A1918',
+                        muted: '#5C5954',
+                        borderwarm: '#E6E1D6',
+                        navy: '#1E2D3D',
+                        terracotta: '#8A3324',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --bg-paper: #FAF9F6;
+            --bg-surface: #F4F1EA;
+            --text-ink: #1A1918;
+            --text-muted: #5C5954;
+            --border-warm: #E6E1D6;
+            --accent-primary: #1E2D3D;
+            --accent-secondary: #8A3324;
+        }
+
+        body {
+            background-color: var(--bg-paper);
+            color: var(--text-ink);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            line-height: 1.68;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, .font-editorial {
+            font-family: 'Newsreader', Georgia, serif;
+        }
+
+        .tab-panel {
+            animation: fadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        ::-webkit-scrollbar {
+            width: 7px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF9F6;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D5CFC2;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="selection:bg-terracotta selection:text-paper">
+
+    <!-- =======================================================================
+    1. STICKY TOP HEADER
+    ======================================================================= -->
+    <header class="sticky top-0 z-40 bg-paper/95 backdrop-blur-md border-b border-borderwarm">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between gap-4">
+            <!-- Identità Candidato -->
+            <a href="#" class="flex items-center gap-3.5 group">
+                <div class="w-10 h-10 rounded-lg bg-terracotta text-paper flex items-center justify-center font-serif font-semibold text-lg tracking-tight shadow-2xs group-hover:bg-navy transition-colors">
+                    MS
+                </div>
+                <div>
+                    <div class="font-serif font-semibold text-xl leading-none text-ink tracking-tight">Marco Santi</div>
+                    <div class="text-[11px] sm:text-xs text-muted font-medium mt-1">Candidatura CNAM · XVII Collegio – Conservatori di Musica</div>
+                </div>
+            </a>
+
+            <!-- Navigazione Desktop -->
+            <nav aria-label="Navigazione principale" class="hidden lg:flex items-center gap-6 text-[13px] font-medium text-muted">
+                <a href="#chi-sono" class="hover:text-terracotta transition-colors py-1">Chi sono</a>
+                <a href="#cosa-porto" class="hover:text-terracotta transition-colors py-1">Cosa porto</a>
+                <a href="#perche" class="hover:text-terracotta transition-colors py-1">Perché</a>
+                <a href="#programma" class="hover:text-terracotta transition-colors py-1">Programma</a>
+                <a href="#cnam" class="hover:text-terracotta transition-colors py-1">Il CNAM</a>
+                <a href="#come-si-vota" class="hover:text-terracotta transition-colors py-1 font-semibold text-terracotta">Come si vota</a>
+            </nav>
+
+            <!-- Bottone Menu Mobile -->
+            <button id="mobile-toggle" aria-label="Apri menu di navigazione" aria-expanded="false" class="lg:hidden p-2.5 rounded-lg border border-borderwarm text-ink hover:bg-surface transition-colors">
+                <i class="fa-solid fa-bars text-base"></i>
+            </button>
+        </div>
+
+        <!-- Menu Mobile Espandibile -->
+        <div id="mobile-nav" class="hidden lg:hidden bg-surface border-b border-borderwarm px-6 py-4 space-y-2.5">
+            <a href="#chi-sono" class="mobile-nav-link block py-1.5 text-sm font-medium text-ink hover:text-terracotta">Chi sono</a>
+            <a href="#cosa-porto" class="mobile-nav-link block py-1.5 text-sm font-medium text-ink hover:text-terracotta">Cosa porto</a>
+            <a href="#perche" class="mobile-nav-link block py-1.5 text-sm font-medium text-ink hover:text-terracotta">Perché</a>
+            <a href="#programma" class="mobile-nav-link block py-1.5 text-sm font-medium text-ink hover:text-terracotta">Programma</a>
+            <a href="#cnam" class="mobile-nav-link block py-1.5 text-sm font-medium text-ink hover:text-terracotta">Il CNAM</a>
+            <a href="#come-si-vota" class="mobile-nav-link block py-1.5 text-sm font-semibold text-terracotta">Quando e come si vota</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- ===================================================================
+        2. HERO SECTION
+        =================================================================== -->
+        <section class="pt-14 pb-16 md:pt-24 md:pb-24 border-b border-borderwarm">
+            <div class="max-w-6xl mx-auto px-5 sm:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-start">
+
+                    <!-- Colonna Sinistra: Titolo & Intro -->
+                    <div class="lg:col-span-7">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-borderwarm font-mono text-[11px] sm:text-xs font-medium text-terracotta tracking-tight mb-7 shadow-2xs">
+                            <span class="w-2 h-2 rounded-full bg-terracotta"></span>
+                            <span>Candidatura al CNAM · XVII Collegio – Conservatori di Musica</span>
+                        </div>
+
+                        <h1 class="font-serif text-4xl sm:text-5xl md:text-[54px] leading-[1.09] tracking-tight text-ink font-normal mb-6">
+                            Mi candido per rappresentare al CNAM il <em class="italic font-normal text-terracotta">XVII Collegio</em> dei Conservatori di Musica.
+                        </h1>
+
+                        <p class="text-sm sm:text-base font-medium text-ink/85 mb-4 leading-relaxed">
+                            Area delle discipline compositive, teoriche, analitiche e delle nuove tecnologie — Conservatori di Musica.
+                        </p>
+
+                        <p class="text-sm sm:text-base text-muted font-normal leading-relaxed mb-9 max-w-2xl">
+                            Porto in Consiglio l’esperienza maturata in trent’anni di docenza (oggi AFAM052), arricchita dall’attività negli organi collegiali, dalla delega alla didattica, da sei anni di vicedirezione e, infine, dall’incarico di direttore. Porto una conoscenza diretta delle criticità attuali del sistema e una visione concreta del suo futuro.
+                        </p>
+
+                        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
+                            <a href="#programma" class="inline-flex items-center justify-center gap-2.5 bg-terracotta hover:bg-[#72281B] text-paper px-6 py-3.5 rounded-xl text-sm font-semibold transition-all shadow-xs">
+                                <span>Leggi i 4 punti del programma</span>
+                                <i class="fa-solid fa-arrow-down text-xs"></i>
+                            </a>
+                            <a href="SANTI_presentazione-candidatura.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2.5 bg-white hover:bg-surface text-ink border border-borderwarm px-6 py-3.5 rounded-xl text-sm font-semibold transition-all">
+                                <i class="fa-regular fa-file-pdf text-terracotta"></i>
+                                <span>Presentazione candidatura (All. 1)</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Colonna Destra: Profile Card -->
+                    <aside class="lg:col-span-5">
+                        <div class="bg-white rounded-2xl p-6 sm:p-8 border border-borderwarm shadow-xs">
+                            <div class="flex items-start justify-between gap-4 pb-5 mb-5 border-b border-borderwarm">
+                                <div>
+                                    <span class="font-mono text-[11px] uppercase tracking-wider text-terracotta font-medium">Profilo Candidato</span>
+                                    <h2 class="font-serif text-2xl sm:text-3xl text-ink mt-1">Marco Santi</h2>
+                                    <p class="text-xs sm:text-sm text-muted mt-1 leading-snug">
+                                        Docente di AFAM052 (Teoria, ritmica e percezione musicale) · Direttore del Conservatorio “Antonio Vivaldi” di Alessandria
+                                    </p>
+                                </div>
+                                <div class="w-11 h-11 rounded-xl bg-surface border border-borderwarm flex items-center justify-center shrink-0 text-terracotta">
+                                    <i class="fa-solid fa-landmark text-base"></i>
+                                </div>
+                            </div>
+
+                            <!-- Badge Pills Milestones -->
+                            <div class="space-y-3">
+                                <div class="text-xs font-semibold uppercase tracking-wider text-muted mb-2">Incarichi e ruoli chiave</div>
+
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-terracotta/10 text-terracotta border border-terracotta/20 text-xs font-semibold">
+                                        <i class="fa-solid fa-award text-[11px]"></i>
+                                        Direttore Conservatorio di Alessandria (2° mandato)
+                                    </span>
+
+                                    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface text-ink border border-borderwarm text-xs font-medium">
+                                        <i class="fa-solid fa-users-rectangle text-muted text-[11px]"></i>
+                                        Vicepresidente Conferenza Nazionale Direttori (CNDM)
+                                    </span>
+
+                                    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface text-ink border border-borderwarm text-xs font-medium">
+                                        <i class="fa-regular fa-calendar-check text-muted text-[11px]"></i>
+                                        Trent’anni di docenza (oggi AFAM052)
+                                    </span>
+
+                                    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface text-ink border border-borderwarm text-xs font-medium">
+                                        <i class="fa-solid fa-graduation-cap text-muted text-[11px]"></i>
+                                        Sede amm.va Dottorato AFAM associato (34 posizioni)
+                                    </span>
+
+                                    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface text-ink border border-borderwarm text-xs font-medium">
+                                        <i class="fa-solid fa-globe text-muted text-[11px]"></i>
+                                        Capofila progetto PNRR “Casta Diva” (12 istituzioni)
+                                    </span>
+
+                                    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface text-ink border border-borderwarm text-xs font-medium">
+                                        <i class="fa-solid fa-clipboard-check text-muted text-[11px]"></i>
+                                        Albo Esperti Disciplinari ANVUR AFAM dal 2021
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- Link diretto al Curriculum e alla Candidatura -->
+                            <div class="mt-6 pt-4 border-t border-borderwarm space-y-2.5">
+                                <a href="https://www.conservatoriovivaldi.it/WIP/wp-content/uploads/curriculum-santi-marco-2026.pdf" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between w-full px-3.5 py-2.5 rounded-xl bg-paper hover:bg-surface border border-borderwarm text-xs font-semibold text-ink transition-colors">
+                                    <span class="flex items-center gap-2">
+                                        <i class="fa-solid fa-file-lines text-terracotta"></i>
+                                        <span>Curriculum artistico e professionale (PDF)</span>
+                                    </span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-[11px] text-muted"></i>
+                                </a>
+
+                                <a href="SANTI_presentazione-candidatura.pdf" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between w-full px-3.5 py-2.5 rounded-xl bg-paper hover:bg-surface border border-borderwarm text-xs font-semibold text-ink transition-colors">
+                                    <span class="flex items-center gap-2">
+                                        <i class="fa-solid fa-file-pdf text-terracotta"></i>
+                                        <span>Presentazione della candidatura – All. 1 (PDF)</span>
+                                    </span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-[11px] text-muted"></i>
+                                </a>
+                            </div>
+
+                            <div class="mt-5 pt-4 border-t border-borderwarm flex items-center justify-between text-xs text-muted">
+                                <span>Collegio elettorale: <strong class="text-ink">XVII Collegio</strong></span>
+                                <span class="font-mono px-2.5 py-0.5 rounded-md bg-surface border border-borderwarm text-ink">AFAM · Conservatori</span>
+                            </div>
+                        </div>
+                    </aside>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================
+        3. KEY METRICS STRIP
+        =================================================================== -->
+        <section id="metriche" aria-label="Numeri chiave del percorso" class="bg-navy text-paper py-12 sm:py-14 border-b border-borderwarm">
+            <div class="max-w-6xl mx-auto px-5 sm:px-8">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10">
+                    <div class="border-l-2 border-terracotta pl-4">
+                        <div class="font-serif text-4xl sm:text-5xl font-medium tracking-tight">
+                            <span class="counter" data-target="30">0</span>
+                        </div>
+                        <div class="text-xs sm:text-sm text-stone-300 mt-1.5 font-normal leading-snug">
+                            Anni di docenza nei Conservatori (oggi settore AFAM052)
+                        </div>
+                    </div>
+
+                    <div class="border-l-2 border-terracotta pl-4">
+                        <div class="font-serif text-4xl sm:text-5xl font-medium tracking-tight">
+                            <span class="counter" data-target="20">0</span>
+                        </div>
+                        <div class="text-xs sm:text-sm text-stone-300 mt-1.5 font-normal leading-snug">
+                            Anni di impegno quale delegato alla didattica
+                        </div>
+                    </div>
+
+                    <div class="border-l-2 border-terracotta pl-4">
+                        <div class="font-serif text-4xl sm:text-5xl font-medium tracking-tight">
+                            <span class="counter" data-target="34">0</span>
+                        </div>
+                        <div class="text-xs sm:text-sm text-stone-300 mt-1.5 font-normal leading-snug">
+                            Posizioni nel Dottorato AFAM in forma associata con sede amministrativa al Vivaldi
+                        </div>
+                    </div>
+
+                    <div class="border-l-2 border-terracotta pl-4">
+                        <div class="font-serif text-4xl sm:text-5xl font-medium tracking-tight">
+                            <span class="counter" data-target="12">0</span>
+                        </div>
+                        <div class="text-xs sm:text-sm text-stone-300 mt-1.5 font-normal leading-snug">
+                            Istituzioni nella cordata PNRR “Casta Diva” guidata dal Vivaldi
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================
+        4. SEZIONE "CHI SONO"
+        =================================================================== -->
+        <section id="chi-sono" class="py-20 md:py-28 border-b border-borderwarm">
+            <div class="max-w-6xl mx-auto px-5 sm:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
+
+                    <!-- Colonna Sinistra: Biografia integrale fedele al documento -->
+                    <div class="lg:col-span-7">
+                        <span class="font-mono text-xs uppercase tracking-widest text-terracotta font-medium">Profilo e Governance</span>
+                        <h2 class="font-serif text-3xl sm:text-4xl text-ink mt-2 mb-6 leading-tight">
+                            Chi sono
+                        </h2>
+
+                        <div class="space-y-4 text-sm sm:text-base text-muted leading-relaxed">
+                            <p>
+                                Dopo sei anni di vicedirezione, nel <strong class="text-ink font-semibold">2023</strong> sono stato eletto <strong class="text-ink font-semibold">Direttore del Conservatorio “Antonio Vivaldi” di Alessandria</strong> e, recentemente, sono stato confermato per il secondo mandato. Nell’<strong class="text-ink font-semibold">ottobre 2025</strong>, in seguito all’elezione nel Consiglio Direttivo della <strong class="text-ink font-semibold">Conferenza Nazionale dei Direttori dei Conservatori (CNDM)</strong>, ne sono stato designato <strong class="text-ink font-semibold">vicepresidente</strong>.
+                            </p>
+                            <p>
+                                Partecipo ai gruppi di lavoro della Conferenza sin dal 2022: ho collaborato alla stesura del “bando tipo” per le procedure concorsuali di cui al <strong class="text-ink font-semibold">DM 180/2023</strong>, ai modelli di regolamento e di bando previsti dal <strong class="text-ink font-semibold">DPR 83/2024</strong> e alla definizione del modello di Regolamento Didattico ai sensi del <strong class="text-ink font-semibold">DPR 82/2024</strong> (documento che il MUR ha finora mantenuto sospeso e che auspico possa essere presto discusso con il CNAM).
+                            </p>
+                            <p>
+                                Coordino i gruppi di lavoro istituiti dalla Conferenza per i <strong class="text-ink font-semibold">Corsi di formazione iniziale dei docenti</strong> (DPCM 4 agosto 2023 — il Conservatorio di Alessandria si è costituito sin dal 2023 quale Centro accademico di formazione dei docenti) e per i <strong class="text-ink font-semibold">Dottorati di ricerca AFAM</strong> (il Vivaldi è sede amministrativa di un Dottorato in forma associata che conta oggi 34 posizioni).
+                            </p>
+                            <p>
+                                Nell’ambito del mio mandato direttoriale ho inoltre promosso e gestito il progetto di internazionalizzazione <strong class="text-ink font-semibold">“Casta Diva”</strong>, finanziato dal PNRR (DD 124 del 19/07/2023), in cui il Vivaldi è stato capofila di una cordata di 12 istituzioni tra Conservatori, Accademie e Università La Sapienza. Dal 2021 sono iscritto all’<strong class="text-ink font-semibold">Albo ANVUR degli Esperti</strong> della valutazione iniziale e periodica dei corsi e delle istituzioni AFAM, con il profilo di Esperto Disciplinare.
+                            </p>
+                        </div>
+
+                        <!-- Rimando al Curriculum Completo -->
+                        <div class="mt-8 p-5 rounded-2xl bg-surface border border-borderwarm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div class="text-xs sm:text-sm text-muted">
+                                <strong class="text-ink block mb-0.5">Curriculum artistico e professionale completo</strong>
+                                Disponibile per la consultazione sul sito istituzionale del Conservatorio “Antonio Vivaldi”.
+                            </div>
+                            <a href="https://www.conservatoriovivaldi.it/WIP/wp-content/uploads/curriculum-santi-marco-2026.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-white hover:bg-paper text-terracotta border border-borderwarm px-4 py-2.5 rounded-xl text-xs font-semibold transition-all shrink-0 shadow-2xs">
+                                <span>Apri Curriculum (PDF)</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Colonna Destra: Box Documenti & Incontro con i Colleghi -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <div class="bg-white rounded-2xl p-6 sm:p-8 border border-borderwarm shadow-xs">
+                            <span class="font-mono text-[11px] uppercase tracking-wider text-terracotta font-medium">Documentazione e Confronto</span>
+                            <h3 class="font-serif text-2xl text-ink mt-1 mb-2">Approfondimenti e dialogo</h3>
+                            <p class="text-xs sm:text-sm text-muted mb-6">
+                                Consulta la lettera integrale di presentazione della candidatura (Allegato 1) o partecipa al momento di confronto online con i colleghi del XVII Collegio.
+                            </p>
+
+                            <div class="space-y-4">
+                                <!-- Allegato 1 -->
+                                <div class="bg-paper p-4 sm:p-5 rounded-xl border border-borderwarm">
+                                    <div class="flex items-center gap-3 mb-2">
+                                        <div class="w-8 h-8 rounded-lg bg-terracotta/10 text-terracotta flex items-center justify-center shrink-0">
+                                            <i class="fa-regular fa-file-pdf text-xs"></i>
+                                        </div>
+                                        <h4 class="font-semibold text-sm text-ink">Presentazione della candidatura (All. 1)</h4>
+                                    </div>
+                                    <p class="text-xs text-muted leading-relaxed mb-3">
+                                        Lettera integrale rivolta alle colleghe e ai colleghi con il dettaglio delle linee di impegno sul DPR 83/2024, piani di studio, statuti e transizione universitaria.
+                                    </p>
+                                    <a href="SANTI_presentazione-candidatura.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold text-terracotta hover:underline">
+                                        <span>Scarica SANTI_presentazione-candidatura.pdf</span>
+                                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                                    </a>
+                                </div>
+
+                                <!-- Incontro Online -->
+                                <div class="bg-paper p-4 sm:p-5 rounded-xl border border-borderwarm">
+                                    <div class="flex items-center gap-3 mb-2">
+                                        <div class="w-8 h-8 rounded-lg bg-terracotta/10 text-terracotta flex items-center justify-center shrink-0">
+                                            <i class="fa-solid fa-video text-xs"></i>
+                                        </div>
+                                        <h4 class="font-semibold text-sm text-ink">Incontro online con i colleghi</h4>
+                                    </div>
+                                    <p class="text-xs text-muted leading-relaxed mb-3">
+                                        Confronto aperto sulle tematiche prioritarie del XVII Collegio: <strong class="text-ink">Lunedì 7 Dicembre, ore 17:00</strong>.
+                                    </p>
+                                    <a href="https://meet.google.com/qzw-aihs-jwo" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold text-terracotta hover:underline">
+                                        <span>Collegamento Google Meet</span>
+                                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                                    </a>
+                                </div>
+
+                                <!-- Contatto Diretto -->
+                                <div class="bg-paper p-4 sm:p-5 rounded-xl border border-borderwarm">
+                                    <div class="flex items-center gap-3 mb-2">
+                                        <div class="w-8 h-8 rounded-lg bg-terracotta/10 text-terracotta flex items-center justify-center shrink-0">
+                                            <i class="fa-regular fa-envelope text-xs"></i>
+                                        </div>
+                                        <h4 class="font-semibold text-sm text-ink">Contatto istituzionale</h4>
+                                    </div>
+                                    <p class="text-xs text-muted leading-relaxed">
+                                        Per osservazioni, segnalazioni e proposte: <a href="mailto:santi.marco@conservatoriovivaldi.it" class="text-terracotta font-semibold hover:underline">santi.marco@conservatoriovivaldi.it</a>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================
+        5. SEZIONE "COSA PORTO AL XVII COLLEGIO" — 4 PILASTRI
+        =================================================================== -->
+        <section id="cosa-porto" class="py-20 md:py-28 border-b border-borderwarm bg-surface/60">
+            <div class="max-w-6xl mx-auto px-5 sm:px-8">
+                <div class="max-w-3xl mb-12">
+                    <span class="font-mono text-xs uppercase tracking-widest text-terracotta font-medium">Il contributo al XVII Collegio</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl text-ink mt-2 mb-4">
+                        Cosa porto al XVII Collegio
+                    </h2>
+                    <p class="text-sm sm:text-base text-muted leading-relaxed">
+                        Metto a disposizione del Consiglio una conoscenza approfondita delle criticità irrisolte negli ambiti che la Legge 508/1999 attribuisce al CNAM, maturata sul campo nella gestione quotidiana delle istituzioni:
+                    </p>
+                </div>
+
+                <!-- 4 Card Strutturate -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Card 1 -->
+                    <article class="bg-white rounded-2xl p-6 sm:p-8 border border-borderwarm shadow-2xs">
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-11 h-11 rounded-xl bg-terracotta/10 text-terracotta flex items-center justify-center">
+                                <i class="fa-solid fa-scale-balanced text-base"></i>
+                            </div>
+                            <span class="font-mono text-xs text-muted">01 / Reclutamento e gestione delle norme</span>
+                        </div>
+                        <h3 class="font-serif text-2xl text-ink mb-3">Reclutamento e gestione delle norme</h3>
+                        <p class="text-sm text-muted leading-relaxed">
+                            Avendo partecipato alla stesura dei regolamenti e dei bandi attuativi (DM 180/2023 e DPR 83/2024), conosco a fondo le lacune normative e le ricadute operative che gravano su commissari, docenti e segreterie, così come le azioni necessarie a superarle.
+                        </p>
+                    </article>
+
+                    <!-- Card 2 -->
+                    <article class="bg-white rounded-2xl p-6 sm:p-8 border border-borderwarm shadow-2xs">
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-11 h-11 rounded-xl bg-terracotta/10 text-terracotta flex items-center justify-center">
+                                <i class="fa-solid fa-diagram-project text-base"></i>
+                            </div>
+                            <span class="font-mono text-xs text-muted">02 / Programmazione e coordinamento di sistema</span>
+                        </div>
+                        <h3 class="font-serif text-2xl text-ink mb-3">Programmazione e coordinamento di sistema</h3>
+                        <p class="text-sm text-muted leading-relaxed">
+                            Il ruolo di capofila in reti nazionali e l’attività nel direttivo della Conferenza dei Direttori mi hanno portato a lavorare costantemente per consolidare un “sistema AFAM” in cui la sintesi tra le diverse realtà rafforzi ciascuna istituzione e accresca l’autorevolezza nel dialogo con il Ministero.
+                        </p>
+                    </article>
+
+                    <!-- Card 3 -->
+                    <article class="bg-white rounded-2xl p-6 sm:p-8 border border-borderwarm shadow-2xs">
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-11 h-11 rounded-xl bg-terracotta/10 text-terracotta flex items-center justify-center">
+                                <i class="fa-solid fa-book-open text-base"></i>
+                            </div>
+                            <span class="font-mono text-xs text-muted">03 / Ordinamenti e regolamenti didattici</span>
+                        </div>
+                        <h3 class="font-serif text-2xl text-ink mb-3">Ordinamenti e regolamenti didattici</h3>
+                        <p class="text-sm text-muted leading-relaxed">
+                            Vent’anni di impegno quale delegato “alla didattica” mi hanno permesso di seguire l’intera evoluzione degli ordinamenti accademici: un bagaglio indispensabile per affrontare l’imminente revisione dei percorsi in un’ottica compiutamente universitaria.
+                        </p>
+                    </article>
+
+                    <!-- Card 4 -->
+                    <article class="bg-white rounded-2xl p-6 sm:p-8 border border-borderwarm shadow-2xs">
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-11 h-11 rounded-xl bg-terracotta/10 text-terracotta flex items-center justify-center">
+                                <i class="fa-solid fa-handshake text-base"></i>
+                            </div>
+                            <span class="font-mono text-xs text-muted">04 / Dialogo intersettoriale</span>
+                        </div>
+                        <h3 class="font-serif text-2xl text-ink mb-3">Dialogo intersettoriale (Conservatori, ABA e ISIA)</h3>
+                        <p class="text-sm text-muted leading-relaxed">
+                            Le consolidate relazioni sviluppate negli ultimi anni con i settori delle Accademie di Belle Arti e degli ISIA rappresentano la base per costruire un confronto capace di valorizzare le specificità di ogni comparto dentro un sistema coeso e sostenibile.
+                        </p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================
+        6. SEZIONE "PERCHÉ QUESTA CANDIDATURA" — EDITORIAL MANIFESTO BANNER
+        =================================================================== -->
+        <section id="perche" class="py-20 md:py-24 border-b border-borderwarm">
+            <div class="max-w-5xl mx-auto px-5 sm:px-8">
+                <div class="bg-white rounded-3xl p-8 sm:p-12 md:p-14 border border-borderwarm shadow-xs relative overflow-hidden">
+                    <div class="flex items-center gap-3 mb-5">
+                        <span class="w-10 h-1 bg-terracotta rounded-full"></span>
+                        <span class="font-mono text-xs uppercase tracking-widest text-terracotta font-medium">Perché questa candidatura</span>
+                    </div>
+
+                    <h2 class="font-serif text-3xl sm:text-4xl md:text-[42px] text-ink leading-tight mb-6">
+                        Una transizione responsabile e sostenibile
+                    </h2>
+
+                    <div class="space-y-4 text-sm sm:text-base text-muted leading-relaxed">
+                        <p>
+                            I decreti su Governance e Programmazione, sviluppo e valutazione — che completeranno l’iter della riforma avviata nel 1999 — hanno ormai intrapreso il percorso legislativo, senza tuttavia che il Ministero abbia chiarito l’obiettivo finale di questo processo. Un confronto aperto e leale su questo punto è la premessa indispensabile per tracciare il perimetro entro cui dovranno inserirsi i successivi decreti attuativi.
+                        </p>
+                        <p class="text-ink font-medium">
+                            Lo status “universitario” a cui tutti aspiriamo va perseguito avendo piena consapevolezza dei costi che istituzioni e territori potrebbero essere chiamati a sostenere (dal rischio di accorpamenti e fusioni fino alla tenuta delle sedi periferiche). Occorre adottare fin da subito le misure necessarie a rendere responsabile e sostenibile questa trasformazione, tutelando al contempo la dignità professionale dei docenti, il diritto allo studio, l’autonomia delle istituzioni e il loro ruolo insostituibile di presidio culturale sul territorio.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================
+        7. SEZIONE "IL PROGRAMMA" — INTERACTIVE TABBED INTERFACE (4 PUNTI)
+        =================================================================== -->
+        <section id="programma" class="py-20 md:py-28 border-b border-borderwarm bg-surface/40">
+            <div class="max-w-6xl mx-auto px-5 sm:px-8">
+                <div class="max-w-3xl mb-10">
+                    <span class="font-mono text-xs uppercase tracking-widest text-terracotta font-medium">Proposte operative</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl text-ink mt-2 mb-3">
+                        Il Programma: quattro direttrici operative
+                    </h2>
+                    <p class="text-sm sm:text-base text-muted">
+                        Quattro ambiti prioritari di intervento per accompagnare la fase di transizione del sistema AFAM e tutelare le istituzioni e la docenza del XVII Collegio.
+                    </p>
+                </div>
+
+                <!-- Tab Controls (Accessibili da tastiera) -->
+                <div role="tablist" aria-label="Punti del programma CNAM" class="flex flex-wrap gap-2.5 mb-8">
+                    <button role="tab" aria-selected="true" aria-controls="panel-1" id="tab-1" data-tab="1" class="tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-terracotta text-paper shadow-xs">
+                        1. Reclutamento e precariato
+                    </button>
+                    <button role="tab" aria-selected="false" aria-controls="panel-2" id="tab-2" data-tab="2" class="tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white text-muted hover:text-ink border border-borderwarm">
+                        2. Ricerca, Dottorati e stato giuridico
+                    </button>
+                    <button role="tab" aria-selected="false" aria-controls="panel-3" id="tab-3" data-tab="3" class="tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white text-muted hover:text-ink border border-borderwarm">
+                        3. Nuovi ordinamenti e tutela statale
+                    </button>
+                    <button role="tab" aria-selected="false" aria-controls="panel-4" id="tab-4" data-tab="4" class="tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white text-muted hover:text-ink border border-borderwarm">
+                        4. Risorse e modello universitario
+                    </button>
+                </div>
+
+                <!-- Tab Panels Container -->
+                <div class="bg-white rounded-2xl p-6 sm:p-10 border border-borderwarm shadow-xs">
+
+                    <!-- Panel 1 -->
+                    <div id="panel-1" role="tabpanel" aria-labelledby="tab-1" class="tab-panel grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                        <div class="lg:col-span-7">
+                            <div class="font-mono text-xs uppercase tracking-widest text-terracotta mb-2">Direttrice 01</div>
+                            <h3 class="font-serif text-2xl sm:text-3xl text-ink mb-5">Reclutamento del personale docente e contrasto al precariato</h3>
+                            <ul class="space-y-4 text-sm text-ink/90">
+                                <li class="flex items-start gap-3">
+                                    <i class="fa-solid fa-check text-terracotta mt-1"></i>
+                                    <span>Definire tempistiche certe e ragionevoli (anticipando mobilità e incarichi a tempo determinato) per consentire una reale programmazione del lavoro dei docenti in commissione e degli uffici amministrativi.</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i class="fa-solid fa-check text-terracotta mt-1"></i>
+                                    <span>Superare le contraddizioni del <strong class="text-ink font-semibold">DPR 83/2024</strong>, restituendo autonomia alle istituzioni nella definizione dei criteri dei bandi (evitando note ministeriali impropriamente normative) e riconoscendo un compenso ai docenti commissari, al pari di quanto avviene per il personale tecnico-amministrativo.</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i class="fa-solid fa-check text-terracotta mt-1"></i>
+                                    <span>Rivendicare risorse strutturali per ridurre il precariato, che oggi indebolisce il principio del turn over e la continuità dell’offerta formativa.</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="lg:col-span-5">
+                            <div class="bg-surface p-6 sm:p-7 rounded-2xl border border-borderwarm">
+                                <i class="fa-solid fa-quote-left text-terracotta text-xl mb-3 block"></i>
+                                <p class="font-serif italic text-xl text-ink leading-snug mb-4">
+                                    “Superare le contraddizioni del DPR 83/2024, restituendo autonomia alle istituzioni nella definizione dei criteri dei bandi e riconoscendo un compenso ai docenti commissari.”
+                                </p>
+                                <div class="font-mono text-[11px] font-medium text-muted uppercase tracking-wider">Direttrice 01 · Reclutamento e Organici</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Panel 2 -->
+                    <div id="panel-2" role="tabpanel" aria-labelledby="tab-2" class="tab-panel hidden grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                        <div class="lg:col-span-7">
+                            <div class="font-mono text-xs uppercase tracking-widest text-terracotta mb-2">Direttrice 02</div>
+                            <h3 class="font-serif text-2xl sm:text-3xl text-ink mb-5">Ricerca artistica, Dottorati e stato giuridico</h3>
+                            <ul class="space-y-4 text-sm text-ink/90">
+                                <li class="flex items-start gap-3">
+                                    <i class="fa-solid fa-check text-terracotta mt-1"></i>
+                                    <span>L’avvio dei Dottorati di ricerca AFAM impone il superamento dell’attuale struttura del contratto di docenza, riconoscendo e valorizzando formalmente l’attività di ricerca, supervisione e tutoraggio, oltre a dotare i dottorati di una regolamentazione nazionale omogenea.</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i class="fa-solid fa-check text-terracotta mt-1"></i>
+                                    <span>La futura valutazione periodica ANVUR su didattica e ricerca dovrà fondarsi su indicatori propri dell’ambito artistico e musicale, evitando l’importazione acritica di parametri puramente universitari.</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="lg:col-span-5">
+                            <div class="bg-surface p-6 sm:p-7 rounded-2xl border border-borderwarm">
+                                <i class="fa-solid fa-quote-left text-terracotta text-xl mb-3 block"></i>
+                                <p class="font-serif italic text-xl text-ink leading-snug mb-4">
+                                    “La futura valutazione periodica ANVUR su didattica e ricerca dovrà fondarsi su indicatori propri dell’ambito artistico e musicale.”
+                                </p>
+                                <div class="font-mono text-[11px] font-medium text-muted uppercase tracking-wider">Direttrice 02 · Ricerca e Valutazione</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Panel 3 -->
+                    <div id="panel-3" role="tabpanel" aria-labelledby="tab-3" class="tab-panel hidden grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                        <div class="lg:col-span-7">
+                            <div class="font-mono text-xs uppercase tracking-widest text-terracotta mb-2">Direttrice 03</div>
+                            <h3 class="font-serif text-2xl sm:text-3xl text-ink mb-5">Nuovi ordinamenti e tutela delle istituzioni statali</h3>
+                            <ul class="space-y-4 text-sm text-ink/90">
+                                <li class="flex items-start gap-3">
+                                    <i class="fa-solid fa-check text-terracotta mt-1"></i>
+                                    <span>L’allineamento allo spazio europeo dell’istruzione superiore richiede il superamento degli attuali ordinamenti verso “classi di laurea” che garantiscano flessibilità, valorizzazione delle specificità di ciascun Conservatorio e piena integrazione tra vecchi e nuovi SAD.</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i class="fa-solid fa-check text-terracotta mt-1"></i>
+                                    <span>I corsi di Master, Perfezionamento e Specializzazione (<strong class="text-ink font-semibold">DPR 82/2024</strong>) devono essere regolamentati in modo coerente con la realtà artistica, eliminando le asimmetrie che oggi favoriscono i soggetti privati a scapito delle istituzioni statali.</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="lg:col-span-5">
+                            <div class="bg-surface p-6 sm:p-7 rounded-2xl border border-borderwarm">
+                                <i class="fa-solid fa-quote-left text-terracotta text-xl mb-3 block"></i>
+                                <p class="font-serif italic text-xl text-ink leading-snug mb-4">
+                                    “Eliminare le asimmetrie che oggi favoriscono i soggetti privati a scapito delle istituzioni statali.”
+                                </p>
+                                <div class="font-mono text-[11px] font-medium text-muted uppercase tracking-wider">Direttrice 03 · Ordinamenti e SAD</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Panel 4 -->
+                    <div id="panel-4" role="tabpanel" aria-labelledby="tab-4" class="tab-panel hidden grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                        <div class="lg:col-span-7">
+                            <div class="font-mono text-xs uppercase tracking-widest text-terracotta mb-2">Direttrice 04</div>
+                            <h3 class="font-serif text-2xl sm:text-3xl text-ink mb-5">Risorse e garanzie per la transizione al modello universitario</h3>
+                            <ul class="space-y-4 text-sm text-ink/90">
+                                <li class="flex items-start gap-3">
+                                    <i class="fa-solid fa-check text-terracotta mt-1"></i>
+                                    <span>L’evoluzione verso il modello universitario presuppone uno stanziamento economico sensibilmente superiore a quello attuale, sia sul fronte del costo del personale (allineamento stipendiale) sia sul Fondo di funzionamento.</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i class="fa-solid fa-check text-terracotta mt-1"></i>
+                                    <span>Senza garanzie finanziarie certe, la riforma rischia di tradursi in una contrazione dei posti di lavoro e delle istituzioni. Prima di ogni altro passaggio tecnico, va posta al Ministero una domanda dirimente: quale investimento lo Stato intende realmente garantire?</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="lg:col-span-5">
+                            <div class="bg-surface p-6 sm:p-7 rounded-2xl border border-borderwarm">
+                                <i class="fa-solid fa-quote-left text-terracotta text-xl mb-3 block"></i>
+                                <p class="font-serif italic text-xl text-ink leading-snug mb-4">
+                                    “Prima di ogni altro passaggio tecnico, va posta al Ministero una domanda dirimente: quale investimento lo Stato intende realmente garantire?”
+                                </p>
+                                <div class="font-mono text-[11px] font-medium text-muted uppercase tracking-wider">Direttrice 04 · Risorse e Sostenibilità</div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================
+        8. SEZIONE "QUADRO ISTITUZIONALE" & BOX "QUANDO E COME SI VOTA"
+        =================================================================== -->
+        <section id="cnam" class="py-20 md:py-28 bg-surface/60">
+            <div class="max-w-6xl mx-auto px-5 sm:px-8">
+                <div class="max-w-3xl mb-12">
+                    <span class="font-mono text-xs uppercase tracking-widest text-terracotta font-medium">Quadro Istituzionale</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl text-ink mt-2 mb-3">
+                        Che cos’è il CNAM e il XVII Collegio
+                    </h2>
+                    <p class="text-sm sm:text-base text-muted leading-relaxed">
+                        Il Consiglio Nazionale per l’Alta Formazione Artistica e Musicale (CNAM) è l’organo consultivo e propositivo del Ministero dell’Università e della Ricerca (MUR) per l’intero sistema AFAM, istituito ai sensi dell’art. 3 della Legge 21 dicembre 1999, n. 508.
+                    </p>
+                </div>
+
+                <!-- 3-Column Institutional Info Block -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+                    <!-- Card 1 -->
+                    <div class="bg-white p-7 rounded-2xl border border-borderwarm shadow-2xs">
+                        <div class="w-11 h-11 rounded-xl bg-navy text-paper flex items-center justify-center font-serif text-xl font-semibold mb-5">
+                            27
+                        </div>
+                        <h3 class="font-serif text-2xl text-ink mb-2.5">Composizione: 27 componenti</h3>
+                        <p class="text-sm text-muted leading-relaxed">
+                            Rappresentanti elettivi dei docenti dei diversi comparti AFAM (Conservatori, Accademie, ISIA), oltre ai rappresentanti degli studenti, del personale tecnico-amministrativo e ai componenti designati.
+                        </p>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="bg-white p-7 rounded-2xl border border-borderwarm shadow-2xs">
+                        <div class="w-11 h-11 rounded-xl bg-navy text-paper flex items-center justify-center font-serif text-xl font-semibold mb-5">
+                            4
+                        </div>
+                        <h3 class="font-serif text-2xl text-ink mb-2.5">Durata del mandato: 4 anni</h3>
+                        <p class="text-sm text-muted leading-relaxed">
+                            I componenti del Consiglio restano in carica per un quadriennio, formulando pareri e proposte sugli atti normativi, ordinamentali e regolamentari del sistema AFAM.
+                        </p>
+                    </div>
+
+                    <!-- Card 3: Il XVII Collegio -->
+                    <div class="bg-white p-7 rounded-2xl border border-terracotta/30 shadow-2xs">
+                        <div class="w-11 h-11 rounded-xl bg-terracotta text-paper flex items-center justify-center font-serif text-lg font-semibold mb-5">
+                            XVII
+                        </div>
+                        <h3 class="font-serif text-2xl text-ink mb-2.5">XVII Collegio – Conservatori</h3>
+                        <p class="text-sm text-muted leading-relaxed">
+                            Collegio di riferimento: <strong class="text-ink">XVII Collegio – Conservatori di Musica</strong> (<em>Area delle discipline compositive, teoriche, analitiche e delle nuove tecnologie</em>).
+                        </p>
+                    </div>
+                </div>
+
+                <!-- BOX DEDICATO: QUANDO E COME SI VOTA -->
+                <div id="come-si-vota" class="bg-navy text-paper rounded-3xl p-7 sm:p-10 shadow-sm border border-navy mb-8">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                        <div class="lg:col-span-7">
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-terracotta text-paper font-mono text-xs font-medium mb-4">
+                                <i class="fa-solid fa-check-to-slot"></i>
+                                <span>Modalità di voto · Elezioni CNAM 2026</span>
+                            </div>
+                            <h3 class="font-serif text-3xl sm:text-4xl text-paper mb-3">
+                                Quando e come si vota
+                            </h3>
+                            <p class="text-sm sm:text-base text-stone-200 leading-relaxed">
+                                Le elezioni CNAM 2026 si svolgeranno <strong class="text-white font-semibold">online dalle ore 12 del 14 dicembre alle ore 12 del 16 dicembre</strong>, attraverso la <strong class="text-white font-semibold">piattaforma CINECA</strong>, con accesso mediante <strong class="text-white font-semibold">SPID o CIE</strong>.
+                            </p>
+                        </div>
+
+                        <div class="lg:col-span-5">
+                            <div class="bg-white/10 backdrop-blur-xs rounded-2xl p-5 sm:p-6 border border-white/15 space-y-4">
+                                <div class="flex items-start gap-3.5">
+                                    <div class="w-9 h-9 rounded-lg bg-terracotta text-paper flex items-center justify-center shrink-0 mt-0.5">
+                                        <i class="fa-regular fa-calendar text-sm"></i>
+                                    </div>
+                                    <div>
+                                        <div class="font-mono text-[11px] uppercase tracking-wider text-stone-300">Finestra elettorale</div>
+                                        <div class="text-sm font-semibold text-white">14 Dicembre (ore 12:00) → 16 Dicembre (ore 12:00)</div>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start gap-3.5">
+                                    <div class="w-9 h-9 rounded-lg bg-terracotta text-paper flex items-center justify-center shrink-0 mt-0.5">
+                                        <i class="fa-solid fa-id-card text-sm"></i>
+                                    </div>
+                                    <div>
+                                        <div class="font-mono text-[11px] uppercase tracking-wider text-stone-300">Piattaforma e Identità Digitale</div>
+                                        <div class="text-sm font-semibold text-white">Voto telematico su piattaforma CINECA tramite SPID o CIE</div>
+                                    </div>
+                                </div>
+
+                                <div class="pt-2">
+                                    <a href="https://uvote.cineca.it" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 w-full bg-terracotta hover:bg-[#72281B] text-paper px-5 py-3 rounded-xl text-xs sm:text-sm font-semibold transition-all">
+                                        <span>Accedi alla piattaforma CINECA (uvote.cineca.it)</span>
+                                        <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Box Approfondimenti e Documenti Scaricabili -->
+                <div class="bg-white p-5 sm:p-6 rounded-2xl border border-borderwarm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs sm:text-sm">
+                    <div class="text-muted">
+                        <strong class="text-ink">Approfondimenti:</strong> Per leggere la lettera integrale rivolta ai colleghi del Collegio e i dettagli sulle proposte, scarica il documento di presentazione:
+                    </div>
+                    <div class="flex flex-wrap items-center gap-3 shrink-0">
+                        <a href="SANTI_presentazione-candidatura.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-terracotta font-semibold hover:underline">
+                            <i class="fa-regular fa-file-pdf"></i>
+                            <span>Presentazione della candidatura – Marco Santi (PDF)</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i>
+                        </a>
+                        <span class="text-borderwarm">|</span>
+                        <a href="https://afam.mur.gov.it/CNAM/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-terracotta font-semibold hover:underline">
+                            <span>Portale CNAM · MUR</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- =======================================================================
+    9. CLEAN INSTITUTIONAL FOOTER
+    ======================================================================= -->
+    <footer class="bg-ink text-stone-300 py-14 border-t border-stone-800">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-stone-800">
+                <!-- Colonna 1: Identità -->
+                <div class="md:col-span-5">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="w-8 h-8 rounded-md bg-terracotta text-paper flex items-center justify-center font-serif font-semibold text-sm">MS</span>
+                        <span class="font-serif text-2xl text-paper">Marco Santi</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-stone-400 leading-relaxed max-w-md">
+                        Candidatura al Consiglio Nazionale per l’Alta Formazione Artistica e Musicale (CNAM) in rappresentanza del <strong class="text-stone-200 font-medium">XVII Collegio</strong>: Area delle discipline compositive, teoriche, analitiche e delle nuove tecnologie – Conservatori di Musica.
+                    </p>
+                    <div class="mt-4 text-xs text-stone-400">
+                        Docente di AFAM052 – Teoria, ritmica e percezione musicale · Direttore del Conservatorio “Antonio Vivaldi” di Alessandria
+                    </div>
+                </div>
+
+                <!-- Colonna 2: Navigazione rapida -->
+                <div class="md:col-span-3">
+                    <div class="font-mono text-xs uppercase tracking-widest text-stone-400 mb-3">Sezioni</div>
+                    <ul class="space-y-2 text-xs sm:text-sm">
+                        <li><a href="#chi-sono" class="hover:text-paper transition-colors">Chi sono</a></li>
+                        <li><a href="#cosa-porto" class="hover:text-paper transition-colors">Cosa porto al XVII Collegio</a></li>
+                        <li><a href="#perche" class="hover:text-paper transition-colors">Perché questa candidatura</a></li>
+                        <li><a href="#programma" class="hover:text-paper transition-colors">Il Programma</a></li>
+                        <li><a href="#cnam" class="hover:text-paper transition-colors">Il CNAM e il XVII Collegio</a></li>
+                        <li><a href="#come-si-vota" class="hover:text-paper transition-colors">Quando e come si vota</a></li>
+                    </ul>
+                </div>
+
+                <!-- Colonna 3: Documenti e Link Utili -->
+                <div class="md:col-span-4">
+                    <div class="font-mono text-xs uppercase tracking-widest text-stone-400 mb-3">Documenti e Contatti</div>
+                    <ul class="space-y-2 text-xs text-stone-400">
+                        <li>• <a href="https://www.conservatoriovivaldi.it/WIP/wp-content/uploads/curriculum-santi-marco-2026.pdf" target="_blank" rel="noopener noreferrer" class="underline hover:text-paper">Curriculum artistico e professionale (PDF)</a></li>
+                        <li>• <a href="SANTI_presentazione-candidatura.pdf" target="_blank" rel="noopener noreferrer" class="underline hover:text-paper">Presentazione della candidatura – All. 1 (PDF)</a></li>
+                        <li>• <a href="https://uvote.cineca.it" target="_blank" rel="noopener noreferrer" class="underline hover:text-paper">Piattaforma di voto CINECA (14–16 Dicembre)</a></li>
+                        <li>• <a href="mailto:santi.marco@conservatoriovivaldi.it" class="underline hover:text-paper">santi.marco@conservatoriovivaldi.it</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-500">
+                <div>Documento informativo di presentazione della candidatura di Marco Santi — Elezioni CNAM · XVII Collegio.</div>
+                <a href="#" class="text-stone-400 hover:text-paper transition-colors">Torna all’inizio ↑</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =======================================================================
+         VANILLA JAVASCRIPT (Menu Mobile, Contatori KPI, Tab Programma)
+    ======================================================================= -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            /* 1. MENU MOBILE */
+            const mobileToggle = document.getElementById('mobile-toggle');
+            const mobileNav = document.getElementById('mobile-nav');
+            const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+            if (mobileToggle && mobileNav) {
+                mobileToggle.addEventListener('click', () => {
+                    const isHidden = mobileNav.classList.toggle('hidden');
+                    mobileToggle.setAttribute('aria-expanded', String(!isHidden));
+                });
+
+                mobileLinks.forEach(link => {
+                    link.addEventListener('click', () => {
+                        mobileNav.classList.add('hidden');
+                        mobileToggle.setAttribute('aria-expanded', 'false');
+                    });
+                });
+            }
+
+            /* 2. ANIMAZIONE CONTATORI METRICHE ALLO SCROLL */
+            const counters = document.querySelectorAll('.counter');
+            let countersAnimated = false;
+
+            const animateCounters = () => {
+                if (countersAnimated) return;
+                countersAnimated = true;
+
+                counters.forEach(counter => {
+                    const isPlain = counter.getAttribute('data-plain') === 'true';
+                    const target = parseInt(counter.getAttribute('data-target'), 10);
+                    const suffix = counter.getAttribute('data-suffix') || '';
+
+                    if (isPlain) {
+                        counter.textContent = target + suffix;
+                        return;
+                    }
+
+                    const duration = 1100;
+                    const startTime = performance.now();
+
+                    const updateCount = (currentTime) => {
+                        const elapsed = currentTime - startTime;
+                        const progress = Math.min(elapsed / duration, 1);
+                        const easeProgress = 1 - Math.pow(1 - progress, 3);
+                        const currentVal = Math.floor(easeProgress * target);
+
+                        counter.textContent = currentVal + (progress === 1 ? suffix : '');
+
+                        if (progress < 1) {
+                            requestAnimationFrame(updateCount);
+                        } else {
+                            counter.textContent = target + suffix;
+                        }
+                    };
+
+                    requestAnimationFrame(updateCount);
+                });
+            };
+
+            const metricsSection = document.getElementById('metriche');
+            if (metricsSection && 'IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            animateCounters();
+                            observer.disconnect();
+                        }
+                    });
+                }, { threshold: 0.25 });
+                observer.observe(metricsSection);
+            } else {
+                animateCounters();
+            }
+
+            /* 3. TAB INTERATTIVI DEL PROGRAMMA (4 Punti + Navigazione Frecce) */
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            const tabPanels = document.querySelectorAll('.tab-panel');
+
+            const activateTab = (tabBtn) => {
+                const targetId = tabBtn.getAttribute('data-tab');
+
+                tabButtons.forEach(btn => {
+                    btn.setAttribute('aria-selected', 'false');
+                    btn.classList.remove('bg-terracotta', 'text-paper', 'shadow-xs');
+                    btn.classList.add('bg-white', 'text-muted', 'border', 'border-borderwarm');
+                });
+
+                tabBtn.setAttribute('aria-selected', 'true');
+                tabBtn.classList.remove('bg-white', 'text-muted', 'border', 'border-borderwarm');
+                tabBtn.classList.add('bg-terracotta', 'text-paper', 'shadow-xs');
+
+                tabPanels.forEach(panel => {
+                    if (panel.id === `panel-${targetId}`) {
+                        panel.classList.remove('hidden');
+                        panel.classList.add('grid');
+                    } else {
+                        panel.classList.add('hidden');
+                        panel.classList.remove('grid');
+                    }
+                });
+            };
+
+            tabButtons.forEach((btn, index) => {
+                btn.addEventListener('click', () => activateTab(btn));
+
+                btn.addEventListener('keydown', (e) => {
+                    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+                        e.preventDefault();
+                        const dir = e.key === 'ArrowRight' ? 1 : -1;
+                        const nextIndex = (index + dir + tabButtons.length) % tabButtons.length;
+                        tabButtons[nextIndex].focus();
+                        activateTab(tabButtons[nextIndex]);
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
